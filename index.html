@@ -1,965 +1,735 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:title" content="Selamat Ulang Tahun ke-14, Adik! • 31 Januari 2027 🎀">
-  <meta property="og:description" content="Greeting card spesial ulang tahun adik (lahir 31 Januari 2013) lengkap dengan hitung umur, galeri foto, kuis kejutan, dan wishlist 2027.">
-  <title>Selamat Ulang Tahun ke-14, Adik! • 31 Januari 2027 🎀</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 50%, #ff8fab 100%);
-      font-family: 'Poppins', sans-serif;
-      color: #591c31;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
-      overflow-x: hidden;
-    }
-
-    .floating-item {
-      position: fixed;
-      top: -10vh;
-      font-size: 20px;
-      animation: fall linear forwards;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(112vh) rotate(360deg);
-      }
-    }
-
-    .burst-item {
-      position: fixed;
-      font-size: 22px;
-      pointer-events: none;
-      z-index: 30;
-      animation: popOut 0.9s ease-out forwards;
-    }
-
-    @keyframes popOut {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.5);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(25deg);
-      }
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      max-width: 700px;
-      width: 100%;
-      border-radius: 28px;
-      padding: 36px 26px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(201, 24, 74, 0.22);
-      border: 2px solid #ffc2d1;
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #ffe3ec;
-      color: #c9184a;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-family: 'Dancing Script', cursive;
-      font-size: 3.1rem;
-      color: #c9184a;
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
-    .date-highlight {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #a4133c;
-      margin-bottom: 16px;
-    }
-
-    /* Kue Ulang Tahun Interaktif */
-    .cake-zone {
-      background: #fff0f5;
-      border: 1.5px solid #ffccd5;
-      border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cake-btn {
-      background: none;
-      border: none;
-      font-size: 2.6rem;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-      line-height: 1.1;
-    }
-
-    .cake-btn:hover {
-      transform: scale(1.12);
-    }
-
-    .cake-status {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: #8f2d4c;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .btn-primary,
-    .btn-secondary,
-    .btn-small {
-      border: none;
-      border-radius: 999px;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
-      color: #ffffff;
-      padding: 11px 22px;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 18px rgba(201, 24, 74, 0.28);
-    }
-
-    .btn-secondary {
-      background: #ffe3ec;
-      color: #b51746;
-      border: 1.5px solid #ff8fab;
-      padding: 11px 22px;
-      font-size: 0.9rem;
-    }
-
-    .btn-small {
-      background: #ff4d6d;
-      color: #ffffff;
-      padding: 8px 16px;
-      font-size: 0.82rem;
-    }
-
-    .btn-primary:hover,
-    .btn-secondary:hover,
-    .btn-small:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Panel Kuis & Pesan Rahasia */
-    .quiz-panel,
-    .secret-box,
-    .age-panel,
-    .letter-box,
-    .highlight-panel,
-    .reply-panel {
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 22px;
-      text-align: left;
-    }
-
-    .quiz-panel {
-      display: none;
-      background: #fff0f6;
-      border: 1.5px solid #ff8fab;
-      animation: revealBox 0.3s ease;
-    }
-
-    .quiz-panel.open {
-      display: block;
-    }
-
-    .quiz-title {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #c9184a;
-      margin-bottom: 8px;
-    }
-
-    .quiz-question {
-      font-size: 0.88rem;
-      color: #591c31;
-      margin-bottom: 12px;
-    }
-
-    .quiz-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .quiz-input {
-      flex: 1;
-      min-width: 180px;
-      border: 1.5px solid #ff8fab;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      color: #591c31;
-      background: #ffffff;
-    }
-
-    .quiz-feedback {
-      font-size: 0.8rem;
-      color: #b51746;
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    .secret-box {
-      display: none;
-      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 100%);
-      border: 2px dashed #ff4d6d;
-      animation: revealBox 0.35s ease;
-    }
-
-    .secret-box.open {
-      display: block;
-    }
-
-    @keyframes revealBox {
-      from {
-        opacity: 0;
-        transform: translateY(-8px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .secret-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #c9184a;
-      margin-bottom: 8px;
-    }
-
-    .secret-text {
-      font-size: 0.9rem;
-      line-height: 1.75;
-      color: #591c31;
-      margin-bottom: 10px;
-    }
-
-    .voucher-pill {
-      display: inline-block;
-      background: #ffffff;
-      color: #c9184a;
-      border: 1px solid #ff8fab;
-      padding: 6px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* Hitungan Umur */
-    .age-panel {
-      background: #fff0f5;
-      border: 1.5px solid #ffccd5;
-    }
-
-    .age-panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .panel-heading {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #a4133c;
-      margin-bottom: 12px;
-    }
-
-    .birth-info {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #9c3d5b;
-      background: #ffffff;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid #ffccd5;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid #ffe5ec;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: #9c3d5b;
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #c9184a;
-    }
-
-    .countdown-note {
-      font-size: 0.82rem;
-      color: #7a233e;
-      text-align: center;
-      background: #ffe5ec;
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
-
-    /* Galeri Foto */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .photo-card {
-      background: #ffffff;
-      padding: 8px 8px 14px 8px;
-      border-radius: 14px;
-      border: 1px solid #ffe5ec;
-      box-shadow: 0 6px 16px rgba(201, 24, 74, 0.08);
-      transition: transform 0.25s ease;
-      cursor: pointer;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .photo-caption {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: #9c3d5b;
-      margin-top: 8px;
-    }
-
-    .photo-hint {
-      font-size: 0.68rem;
-      color: #c9184a;
-      margin-top: 3px;
-    }
-
-    /* Ucapan & Bagian Kebanggaan / Wishlist */
-    .letter-box {
-      background: #fff5f8;
-      border-left: 4px solid #ff4d6d;
-      line-height: 1.8;
-      font-size: 0.93rem;
-    }
-
-    .letter-box p {
-      margin-bottom: 12px;
-    }
-
-    .letter-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .highlight-panel {
-      background: #fff0f5;
-      border: 1.5px solid #ffccd5;
-    }
-
-    .proud-list,
-    .wishlist-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: #591c31;
-    }
-
-    .proud-list li,
-    .wishlist-list li {
-      background: #ffffff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #ffe5ec;
-      line-height: 1.5;
-    }
-
-    .wishes-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 18px 0;
-    }
-
-    .tag {
-      background: #ffe3ec;
-      color: #b51746;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* Kotak Balasan / Harapan Adik */
-    .reply-panel {
-      background: #fff5f8;
-      border: 1.5px solid #ffccd5;
-    }
-
-    .reply-textarea {
-      width: 100%;
-      min-height: 76px;
-      border: 1.5px solid #ff8fab;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.86rem;
-      color: #591c31;
-      background: #ffffff;
-      resize: vertical;
-      margin-bottom: 10px;
-    }
-
-    .reply-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .copy-status {
-      font-size: 0.8rem;
-      color: #b51746;
-      font-weight: 500;
-    }
-
-    .signature {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #8f2d4c;
-    }
-
-    /* Modal Foto (Lightbox) */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(58, 12, 28, 0.72);
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      max-width: 440px;
-      width: 100%;
-      border-radius: 22px;
-      padding: 18px;
-      text-align: center;
-      border: 2px solid #ffc2d1;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-card img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 12px;
-    }
-
-    .modal-caption {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #c9184a;
-      margin-bottom: 6px;
-    }
-
-    .modal-story {
-      font-size: 0.85rem;
-      color: #591c31;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 560px) {
-      .stats-grid,
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 2.5rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Adik Naura Syakira</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-50:#fff0f6; --pink-100:#ffe0ec; --pink-200:#ffc2d9; --pink-300:#ff9ec3;
+    --pink-400:#ff6fa5; --pink-500:#f0457f; --pink-700:#b3205a; --ink:#6b1f43;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,var(--pink-50),var(--pink-100) 45%,var(--pink-200));
+    min-height:100vh;overflow-x:hidden;
+  }
+  .script{font-family:'Dancing Script',cursive}
+  [hidden]{display:none!important}
+
+  /* ===== Cover ===== */
+  #cover{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 30%,#fff 0,var(--pink-100) 40%,var(--pink-300) 100%);
+    text-align:center;padding:24px;transition:opacity .8s,visibility .8s;overflow-y:auto;
+  }
+  #cover.hide{opacity:0;visibility:hidden}
+  #cover .envelope{font-size:84px;animation:bob 2s ease-in-out infinite}
+  #cover h1{font-size:clamp(2.2rem,8vw,3.6rem);color:var(--pink-700);margin-top:8px}
+  #cover p{margin:8px 0 24px;color:var(--pink-700)}
+  @keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
+
+  /* ===== Cover: hitung mundur & kunci ===== */
+  .cover-inner{margin:auto;width:100%;max-width:560px}
+  #cover .cover-lock{margin:6px 0 22px}
+  #cover .cover-lock p{margin:12px 0 0;font-size:.9rem;line-height:1.6}
+  #cover .lock-note{margin:0 0 14px!important}
+  #cover .count{max-width:440px;margin:0 auto}
+  #cover .count div{padding:12px 4px;border-radius:16px}
+  #cover .count b{font-size:clamp(1.4rem,6.5vw,2.1rem)}
+  .btn:disabled{opacity:.65;cursor:not-allowed;background:linear-gradient(135deg,#d9a5bd,#c98aa8);box-shadow:none}
+  .btn:disabled:hover{transform:none;box-shadow:none}
+
+  .btn{
+    border:none;cursor:pointer;font:600 1rem 'Poppins',sans-serif;color:#fff;
+    background:linear-gradient(135deg,var(--pink-400),var(--pink-500));
+    padding:14px 32px;border-radius:999px;box-shadow:0 8px 20px rgba(240,69,127,.35);
+    transition:transform .2s,box-shadow .2s;display:inline-block;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 26px rgba(240,69,127,.45)}
+  .btn.ghost{background:#fff;color:var(--pink-500);box-shadow:0 4px 14px rgba(240,69,127,.2)}
+  .btn.small{padding:10px 22px;font-size:.9rem}
+
+  /* ===== Layout ===== */
+  main{max-width:880px;margin:0 auto;padding:40px 20px 90px;position:relative;z-index:2}
+  section{margin-bottom:56px}
+  .card{
+    background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+    border:2px solid #fff;border-radius:28px;padding:32px 26px;
+    box-shadow:0 14px 40px rgba(240,69,127,.18);
+  }
+  h2.title{font-size:2rem;color:var(--pink-500);text-align:center;margin-bottom:18px}
+  .hint{text-align:center;font-size:.82rem;margin-top:18px;opacity:.8}
+
+  /* ===== Hero ===== */
+  .hero{text-align:center}
+  .hero .tag{letter-spacing:.35em;font-size:.8rem;color:var(--pink-500);text-transform:uppercase}
+  .hero h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--pink-500);line-height:1.1;margin:8px 0}
+  .hero h1 span{display:block;color:var(--pink-700);font-size:.62em}
+  .hero .age{display:inline-block;margin-top:10px;padding:8px 22px;border-radius:999px;background:var(--pink-200);color:var(--pink-700);font-weight:600}
+
+  /* ===== Countdown ===== */
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+  .count div{background:linear-gradient(160deg,#fff,var(--pink-100));border-radius:20px;padding:18px 6px;text-align:center;box-shadow:inset 0 0 0 2px var(--pink-200)}
+  .count b{display:block;font-size:clamp(1.6rem,7vw,2.6rem);color:var(--pink-500);font-variant-numeric:tabular-nums}
+  .count small{color:var(--pink-700);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+  .count-note{text-align:center;margin-top:14px;font-size:.92rem}
+
+  /* ===== 3 Template Foto ===== */
+  .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;align-items:start}
+  .slot{position:relative;text-align:center}
+  .slot .ph{
+    width:100%;aspect-ratio:1/1;background:var(--pink-100) center/cover no-repeat;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:var(--pink-400);font-size:.85rem;gap:6px;transition:transform .3s;
+    position:relative;overflow:hidden
+  }
+  .slot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .slot .ph .ic{font-size:2.4rem}
+  .slot:hover .ph{transform:scale(1.03)}
+  .slot.has .ph span,.slot.has .ph .ic{display:none}
+  .t1{background:#fff;padding:14px 14px 44px;box-shadow:0 10px 26px rgba(179,32,90,.25);transform:rotate(-3deg);border-radius:6px}
+  .t1 .ph{border-radius:2px}
+  .t1 .cap{position:absolute;left:0;right:0;bottom:10px;font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink-500)}
+  .t2{background:#fff;padding:14px 14px 10px;border:4px solid var(--pink-300);border-radius:14px;box-shadow:0 10px 26px rgba(179,32,90,.25)}
+  .t2 .ph{border-radius:8px;background-color:var(--pink-200)}
+  .t2 .cap{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink-500);margin-top:8px}
+  .t3{background:linear-gradient(160deg,var(--pink-300),var(--pink-500));padding:12px;border-radius:999px 999px 24px 24px;box-shadow:0 10px 26px rgba(179,32,90,.28);transform:rotate(3deg)}
+  .t3 .ph{aspect-ratio:3/4;border-radius:999px 999px 14px 14px}
+  .t3 .cap{color:#fff;font-family:'Dancing Script',cursive;font-size:1.4rem;padding:8px 0 2px}
+
+  /* ===== Foto Bareng Abang (9:16) ===== */
+  .duo{max-width:300px;margin:0 auto;background:#fff;padding:12px 12px 10px;border:4px solid var(--pink-300);border-radius:20px;box-shadow:0 10px 26px rgba(179,32,90,.25);text-align:center}
+  .duo .ph{position:relative;overflow:hidden;aspect-ratio:9/16;border-radius:12px;background:var(--pink-100);display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .duo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .duo .cap{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--pink-500);margin-top:8px}
+
+  /* ===== Ucapan & Pesan & Doa ===== */
+  .greet p{line-height:1.85;text-align:center;margin-bottom:12px}
+  .greet .quote{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--pink-500);margin:14px 0;text-align:center}
+  .doa ol{list-style:none;counter-reset:d}
+  .doa li{counter-increment:d;position:relative;padding:12px 14px 12px 54px;margin-bottom:10px;background:var(--pink-50);border-radius:16px;line-height:1.6}
+  .doa li::before{content:counter(d);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--pink-400);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+  .sign{text-align:right;margin-top:18px;font-size:1.7rem;color:var(--pink-500)}
+
+  /* ===== Kue & Lilin ===== */
+  .cake-area{text-align:center}
+  .candles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;max-width:300px;margin:0 auto;padding-top:26px;position:relative;z-index:2}
+  .candle{position:relative;width:10px;height:38px;border-radius:3px;cursor:pointer;
+    background:repeating-linear-gradient(135deg,#fff 0 6px,var(--pink-300) 6px 12px)}
+  .candle:nth-child(3n){background:repeating-linear-gradient(135deg,#fff 0 6px,#ffd36e 6px 12px)}
+  .candle:nth-child(3n+1){background:repeating-linear-gradient(135deg,#fff 0 6px,#8fd3ff 6px 12px)}
+  .flame{position:absolute;left:50%;top:-17px;width:11px;height:17px;transform:translateX(-50%);transform-origin:50% 100%;
+    background:radial-gradient(circle at 50% 70%,#fff7b0 0,#ffc93c 45%,#ff7a00 100%);
+    border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 14px 4px rgba(255,190,60,.6);animation:flick .25s infinite alternate}
+  @keyframes flick{from{transform:translateX(-50%) scale(1,1) rotate(-3deg)}to{transform:translateX(-50%) scale(.9,1.12) rotate(3deg)}}
+  .candle.off .flame{display:none}
+  .candle.off::after{content:"";position:absolute;left:50%;top:-6px;width:4px;height:4px;border-radius:50%;background:#bbb;opacity:0;animation:smoke 1.6s ease-out}
+  @keyframes smoke{0%{opacity:.7;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-30%,-34px) scale(3)}}
+  .cake{width:min(320px,86%);margin:-2px auto 0;position:relative}
+  .layer{height:62px;border-radius:14px 14px 6px 6px;position:relative;box-shadow:0 8px 16px rgba(179,32,90,.2)}
+  .layer.top{background:linear-gradient(var(--pink-200),var(--pink-300));margin:0 28px}
+  .layer.top::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;border-radius:14px 14px 0 0;
+    background:radial-gradient(circle at 12px 18px,#fff 11px,transparent 12px) 0 0/28px 100% repeat-x}
+  .layer.bot{background:linear-gradient(var(--pink-300),var(--pink-400));height:74px;margin-top:-6px}
+  .layer.bot::after{content:"Naura 💗";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Dancing Script',cursive;font-size:1.8rem}
+  .plate{width:min(380px,100%);height:16px;border-radius:50%;background:linear-gradient(#fff,var(--pink-200));margin:-4px auto 0;box-shadow:0 8px 16px rgba(179,32,90,.2)}
+  .cake-msg{margin-top:18px;min-height:2.6em;font-size:1rem}
+  .cake-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+  /* ===== Kejutan Rahasia ===== */
+  .letter{background:#fffdf7;border:2px dashed var(--pink-300);border-radius:20px;padding:26px 22px;box-shadow:0 8px 20px rgba(179,32,90,.12);animation:pop .9s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+  .letter p{line-height:1.9;margin-bottom:12px}
+  .letter .to{font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--pink-500)}
+  .letter video{width:100%;border-radius:16px;margin-top:10px;background:#000}
+
+  /* ===== Kado kejutan ===== */
+  .gift-area{text-align:center}
+  .giftbox{position:relative;display:block;width:170px;height:170px;margin:18px auto 6px;border:none;background:none;cursor:pointer;padding:0;animation:giftBob 2.2s ease-in-out infinite}
+  .giftbox .gb-body{position:absolute;bottom:0;left:14px;right:14px;height:104px;border-radius:6px 6px 14px 14px;background:linear-gradient(var(--pink-400),var(--pink-500));box-shadow:0 12px 24px rgba(179,32,90,.35)}
+  .giftbox .gb-body::before,.giftbox .gb-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:rgba(255,255,255,.75)}
+  .giftbox .gb-top{position:absolute;bottom:98px;left:0;right:0;height:46px;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .8s}
+  .giftbox .gb-lid{position:absolute;inset:0;border-radius:10px;background:linear-gradient(var(--pink-300),var(--pink-400));box-shadow:0 6px 14px rgba(179,32,90,.3);overflow:hidden}
+  .giftbox .gb-bow{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:2.6rem;line-height:1;margin-bottom:-12px}
+  .giftbox.shake{animation:gshake .6s}
+  .giftbox.open{animation:none;cursor:default}
+  .giftbox.open .gb-top{transform:translateY(-130px) rotate(-20deg);opacity:0}
+  @keyframes giftBob{50%{transform:translateY(-8px) rotate(-3deg)}}
+  @keyframes gshake{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) scale(1.08)}30%{transform:rotate(10deg) scale(1.08)}45%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+  .gift-hint{line-height:1.8;color:var(--pink-700);margin-top:10px}
+
+  /* ===== Tantangan ===== */
+  .ch-rules{line-height:1.7;margin:16px auto 12px;max-width:420px;color:var(--pink-700)}
+  .game-wrap{max-width:360px;margin:0 auto;text-align:center}
+  .hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:600;color:var(--pink-700);font-size:.9rem}
+  .hud span{background:var(--pink-100);padding:6px 14px;border-radius:999px}
+  #gameCv{width:100%;aspect-ratio:3/4;border-radius:20px;border:4px solid var(--pink-300);background:#fff;display:block;margin-bottom:14px;box-shadow:0 10px 26px rgba(179,32,90,.2);user-select:none;-webkit-user-select:none}
+  .game-hint{font-size:.8rem;opacity:.85;margin-top:10px;line-height:1.6}
+  .result{margin:18px auto 0;max-width:420px;padding:20px 16px;border-radius:22px;text-align:center;line-height:1.7}
+  .result .big{font-size:3.2rem}
+  .result h3{font-size:1.9rem;color:var(--pink-500);margin:2px 0 6px}
+  .result.win{background:linear-gradient(160deg,#fff,var(--pink-100));border:2px solid var(--pink-300);animation:pop .8s ease}
+  .result.lose{background:#fff;border:2px dashed var(--pink-300)}
+
+  /* ===== Musik ===== */
+  .music{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+  .music .now{width:100%;text-align:center;color:var(--pink-700);font-size:.9rem}
+  .disc{width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--pink-300),var(--pink-500),var(--pink-200),var(--pink-400),var(--pink-300));display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 6px 16px rgba(240,69,127,.35)}
+  .disc.spin{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #fab{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;font-size:1.4rem;background:#fff;box-shadow:0 8px 20px rgba(240,69,127,.4)}
+  #fab.spin{animation:spin 4s linear infinite}
+
+  footer{text-align:center;padding-bottom:40px;color:var(--pink-700)}
+  .author{margin:28px auto 0;max-width:280px;padding-top:18px;border-top:2px dashed var(--pink-300)}
+  .author span{display:block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+  .author b{display:block;font-size:2rem;color:var(--pink-500);margin-top:2px}
+
+  /* ===== Efek ===== */
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.85}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+  .rev{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  .rev.in{opacity:1;transform:none}
+</style>
 </head>
 <body>
 
-  <!-- Ganti src lagu di bawah dengan file mp3 kamu sendiri, misalnya: lagu-adik.mp3 -->
-  <audio id="bgMusic" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-    Browser kamu tidak mendukung pemutar audio.
-  </audio>
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <div class="cover-inner">
+    <div class="envelope">💌</div>
+    <h1 class="script">Untuk Adik Naura Syakira</h1>
+    <p>Ada kejutan kecil untukmu 🎀</p>
 
-  <main class="card">
-    <span class="badge">🎀 Spesial Untuk Adikku</span>
-    <h1>Selamat Ulang Tahun, Adik!</h1>
-    <div class="date-highlight">🎂 Hari Ulang Tahun: 31 Januari 2027 (Ke-14 Tahun)</div>
-
-    <!-- Kue Ulang Tahun Interaktif -->
-    <section class="cake-zone" aria-label="Tiup Lilin Kue Ulang Tahun">
-      <button class="cake-btn" id="cakeBtn" onclick="blowCandle(event)" title="Klik untuk meniup lilin">
-        🎂🕯️
-      </button>
-      <div class="cake-status" id="cakeStatus">
-        Klik kue di atas untuk meniup lilin ulang tahun ke-14!
+    <div class="cover-lock">
+      <p class="lock-note" id="lockNote">🔒 Kartu ini terkunci dan baru bisa dibuka pada<br><b>Minggu, 31 Januari 2027 pukul 00.00 WIB</b></p>
+      <div class="count">
+        <div><b id="cd-d">0</b><small>Hari</small></div>
+        <div><b id="cd-h">0</b><small>Jam</small></div>
+        <div><b id="cd-m">0</b><small>Menit</small></div>
+        <div><b id="cd-s">0</b><small>Detik</small></div>
       </div>
-    </section>
-
-    <div class="action-row">
-      <button class="btn-primary" id="musicBtn" onclick="toggleMusic()">
-        🎵 Putar Lagu Spesial
-      </button>
-      <button class="btn-secondary" id="surpriseBtn" onclick="openQuizOrSecret(event)">
-        🎁 Buka Pesan Rahasia
-      </button>
+      <p class="count-note" id="cd-note"></p>
     </div>
 
-    <!-- Kuis Singkat Sebelum Pesan Rahasia -->
-    <section class="quiz-panel" id="quizPanel" aria-label="Tebak-Tebakan Sebelum Kejutan">
-      <div class="quiz-title">🧩 Tebak-Tebakan Dulu Sebelum Pesan Rahasia Terbuka!</div>
-      <p class="quiz-question" id="quizQuestionText">
-        Pertanyaan: Tanggal berapa adik lahir dan bakal genap 14 tahun? (Contoh: 31 januari)
-      </p>
-      <div class="quiz-controls">
-        <input type="text" class="quiz-input" id="quizAnswerInput" placeholder="Ketik jawaban adik di sini...">
-        <button class="btn-small" onclick="checkQuizAnswer(event)">Buka Kejutan</button>
-        <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="unlockSecretDirectly(event)">
-          Lewati Kuis
-        </button>
-      </div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-    </section>
-
-    <!-- Pesan Rahasia / Kejutan -->
-    <section class="secret-box" id="secretBox" aria-label="Pesan Rahasia">
-      <div class="secret-title">🤫 Pesan Rahasia Buat Adik (Khusus Usia 14!)</div>
-      <p class="secret-text">
-        Ini catatan rahasia dari kakak: nggak peduli nanti kamu makin sibuk sama sekolah atau teman-teman, kamu bakal selalu jadi adik kesayangan di rumah. Pas <strong>31 Januari 2027</strong> nanti, pilih satu jajanan atau cemilan favoritmu buat kakak traktirin ya!
-      </p>
-      <span class="voucher-pill">🎟️ Kupon Spesial: 1x Traktiran Favorit Ultah ke-14</span>
-    </section>
-
-    <!-- Hitungan Umur & Hitung Mundur ke 31 Januari 2027 -->
-    <section class="age-panel" aria-label="Hitungan Umur Adik">
-      <div class="age-panel-header">
-        <div class="panel-heading" style="margin-bottom: 0;">🧮 Hitungan Umur &amp; Menuju 31 Januari 2027</div>
-        <div class="birth-info">Lahir: 31 Januari 2013</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Umur Saat Ini</div>
-          <div class="stat-value" id="currentAgeText">13 thn, 10 bln, 17 hr</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Usia Pada 31 Jan 2027</div>
-          <div class="stat-value" id="targetAgeText">14 Tahun</div>
-        </div>
-      </div>
-
-      <div class="countdown-note" id="countdownText">
-        ⏳ Hitung mundur menuju 31 Januari 2027: 44 hari lagi.
-      </div>
-    </section>
-
-    <!-- Galeri Foto Template Adik (Klik untuk Memperbesar) -->
-    <section class="gallery" aria-label="Galeri Foto Adik">
-      <div class="photo-card" onclick="openPhotoModal(0)">
-        <img src="https://placehold.co/320x320/ffc2d1/800f2f?text=Foto+Adik+1" alt="Foto adik 1">
-        <div class="photo-caption">Masa Kecil Seru 💕</div>
-        <div class="photo-hint">Klik untuk lihat cerita</div>
-      </div>
-      <div class="photo-card" onclick="openPhotoModal(1)">
-        <img src="https://placehold.co/320x320/ff8fab/ffffff?text=Foto+Adik+2" alt="Foto adik 2">
-        <div class="photo-caption">Momen Bareng Kakak 🌸</div>
-        <div class="photo-hint">Klik untuk lihat cerita</div>
-      </div>
-      <div class="photo-card" onclick="openPhotoModal(2)">
-        <img src="https://placehold.co/320x320/fb6f92/ffffff?text=Foto+Adik+3" alt="Foto adik 3">
-        <div class="photo-caption">Senyum Andalan ✨</div>
-        <div class="photo-hint">Klik untuk lihat cerita</div>
-      </div>
-    </section>
-
-    <!-- Kata-Kata Ucapan untuk Adik -->
-    <section class="letter-box" aria-label="Ucapan Ulang Tahun">
-      <div class="panel-heading">💌 Ucapan Ulang Tahun ke-14</div>
-      <p><strong>Untuk Adikku tersayang,</strong></p>
-      <p>
-        Selamat ulang tahun yang ke-<strong>14 tahun</strong>! Menjelang tanggal <strong>31 Januari 2027</strong>, aku pengin ngucapin doa terbaik buat kamu yang lahir pada <strong>31 Januari 2013</strong>. Semoga makin tumbuh jadi pribadi yang baik, pintar, rendah hati, dan selalu dikelilingi hal-hal positif.
-      </p>
-      <p>
-        Terima kasih sudah jadi adik yang selalu bikin hari-hari terasa lebih hidup. Apa pun pelajaran, hobi, dan cita-cita yang lagi kamu kejar sekarang, semoga dimudahkan jalannya dan selalu ada rezeki serta kesehatan yang menyertai. 💖
-      </p>
-    </section>
-
-    <!-- 3 Hal yang Kakak Banggakan -->
-    <section class="highlight-panel" aria-label="Hal yang Kakak Banggakan">
-      <div class="panel-heading">🌟 3 Hal yang Kakak Banggakan dari Adik</div>
-      <ul class="proud-list">
-        <li><strong>1. Semangat belajar &amp; rasa ingin tahu:</strong> Tetap mau mencoba hal baru dan belajar pelan-pelan.</li>
-        <li><strong>2. Kehadiran di rumah:</strong> Selalu ada cerita, canda, dan warna tersendiri waktu kumpul keluarga.</li>
-        <li><strong>3. Proses bertumbuh ke usia 14:</strong> Makin punya pendirian sendiri sambil tetap peduli sama sekitar.</li>
-      </ul>
-    </section>
-
-    <!-- Wishlist / Rencana Seru 2027 -->
-    <section class="highlight-panel" aria-label="Rencana Seru 2027">
-      <div class="panel-heading">🎀 Rencana &amp; Harapan Seru Menuju 2027</div>
-      <ul class="wishlist-list">
-        <li>🍰 Rayain hari ulang tahun ke-14 pada 31 Januari 2027 bareng keluarga.</li>
-        <li>📸 Foto bareng lagi buat update album kenangan kakak-adik.</li>
-        <li>🎯 Wujudin minimal satu target atau hobi baru di usia 14 tahun.</li>
-      </ul>
-    </section>
-
-    <div class="wishes-tags">
-      <span class="tag">🌸 Makin Pintar</span>
-      <span class="tag">💖 Sehat Selalu</span>
-      <span class="tag">🎀 Bahagia Terus</span>
-      <span class="tag">✨ Sukses Cita-Citanya</span>
-      <span class="tag">🧸 Sayang Adik Selalu</span>
-    </div>
-
-    <!-- Kotak Balasan / Harapan dari Adik -->
-    <section class="reply-panel" aria-label="Balasan atau Harapan Adik">
-      <div class="panel-heading">✍️ Tulis Harapan atau Pilihan Traktiran Adik</div>
-      <textarea class="reply-textarea" id="siblingReplyInput" placeholder="Contoh: Makasih Kak! Di umur 14 nanti aku pengin... dan mau ditraktir..."></textarea>
-      <div class="reply-actions">
-        <button class="btn-small" onclick="copyReplyText()">📋 Salin Teks Buat Dikirim ke Kakak</button>
-        <span class="copy-status" id="copyStatus"></span>
-      </div>
-    </section>
-
-    <div class="signature">
-      Dari kakakmu,<br>
-      <strong>[Nama Kamu]</strong> 💌
-    </div>
-  </main>
-
-  <!-- Modal Perbesar Foto -->
-  <div class="modal-backdrop" id="photoModal" onclick="closePhotoModal(event)">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <img id="modalImg" src="" alt="Preview foto adik">
-      <div class="modal-caption" id="modalCaption"></div>
-      <p class="modal-story" id="modalStory"></p>
-      <button class="btn-small" onclick="closePhotoModal()">Tutup Foto</button>
-    </div>
+    <button class="btn" id="openBtn" disabled>🔒 Terkunci</button>
   </div>
+</div>
 
-  <script>
-    const music = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    const quizPanel = document.getElementById('quizPanel');
-    const secretBox = document.getElementById('secretBox');
-    const surpriseBtn = document.getElementById('surpriseBtn');
-    const cakeBtn = document.getElementById('cakeBtn');
-    const cakeStatus = document.getElementById('cakeStatus');
+<div id="fx"></div>
+<canvas id="confetti"></canvas>
+<button id="fab" title="Putar / jeda lagu">🎵</button>
 
-    let isPlaying = false;
-    let isSecretUnlocked = false;
-    let isSecretVisible = false;
-    let candleBlown = false;
+<main>
 
-    const photoStories = [
-      {
-        src: 'https://placehold.co/480x480/ffc2d1/800f2f?text=Foto+Adik+1',
-        caption: 'Masa Kecil Seru 💕',
-        story: 'Ganti teks ini dengan cerita kenangan masa kecil adikmu (misalnya momen lucu waktu masih kecil).'
-      },
-      {
-        src: 'https://placehold.co/480x480/ff8fab/ffffff?text=Foto+Adik+2',
-        caption: 'Momen Bareng Kakak 🌸',
-        story: 'Ganti teks ini dengan cerita saat kalian jalan bareng, main, atau ngobrol seru di rumah.'
-      },
-      {
-        src: 'https://placehold.co/480x480/fb6f92/ffffff?text=Foto+Adik+3',
-        caption: 'Senyum Andalan ✨',
-        story: 'Ganti teks ini dengan catatan spesial tentang senyum atau hobi favorit adikmu.'
-      }
-    ];
+  <!-- ================= HERO ================= -->
+  <section class="hero rev">
+    <div class="tag">Happy Birthday</div>
+    <h1 class="script">Adik Naura Syakira<span>Selamat Ulang Tahun! 🎂</span></h1>
+    <div class="age" id="ageBadge"></div>
+    <div style="margin-top:22px"><button class="btn" id="confettiBtn">Tebar Konfeti 🎉</button></div>
+  </section>
 
-    function toggleMusic() {
-      if (isPlaying) {
-        music.pause();
-        musicBtn.innerHTML = '🎵 Putar Lagu Spesial';
-      } else {
-        music.play();
-        musicBtn.innerHTML = '⏸️ Jeda Lagu';
-      }
-      isPlaying = !isPlaying;
+  <!-- ================= UCAPAN ================= -->
+  <section class="rev">
+    <div class="card greet">
+      <h2 class="title script">Ucapan Untukmu 💗</h2>
+      <p>Hai Dek Naura, Adekku tersayang! 🌷</p>
+      <p>Selamat ulang tahun yang ke-14 Adekk. Perasaan baru kemarin adek lahir, dan sekarang adek sudah tumbuh jadi gadis remaja yang manis, ceria, dan membanggakan.</p>
+      <p>Terima kasih sudah menjadi Adek yang selalu membawa tawa dan keceriaan. Maaf kalau Abang kadang menyebalkan, tapi percayalah, Abang selalu sayang dan ada untukmu.</p>
+      <p>Semoga di usia barumu ini, dek Naura makin bersinar, makin berani bermimpi, berbakti kepada ke dua Orang Tuanya, dan selalu dikelilingi orang-orang yang menyayangimu. 🎀</p>
+    </div>
+  </section>
+
+  <!-- ================= 3 TEMPLATE FOTO ================= -->
+  <section class="rev">
+    <div class="card">
+      <h2 class="title script">Album Manis Naura 📸</h2>
+      <div class="photos">
+        <!-- GANTI nama file di src="..." dengan nama foto kamu (taruh fotonya di folder yang sama) -->
+        <div class="slot t1">
+          <div class="ph"><div class="ic">📷</div>
+            <img src="naura1.jpeg" alt="Foto Naura 1" onerror="this.style.display='none'">
+          </div>
+          <div class="cap">Si Cantik</div>
+        </div>
+        <div class="slot t2">
+          <div class="ph"><div class="ic">🌸</div>
+            <img src="nau2.jpeg" alt="Foto Naura 2" onerror="this.style.display='none'">
+          </div>
+          <div class="cap">Putri Kecil</div>
+        </div>
+        <div class="slot t3">
+          <div class="ph"><div class="ic">🎀</div>
+            <img src="naura4.jpeg" alt="Foto Naura 3" onerror="this.style.display='none'">
+          </div>
+          <div class="cap">Adik Kesayangan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PESAN DARI ABANG ================= -->
+  <section class="rev">
+    <div class="card">
+      <h2 class="title script">Pesan dari Abangmu 💌</h2>
+      <div class="letter">
+        <div class="to">Untuk Dek Naura, Adekku tersayang 💗</div>
+        <div id="letterBody"></div>
+        <video id="surpriseVideo" controls playsinline hidden></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOTO BARENG ABANG (9:16) ================= -->
+  <section class="rev">
+    <div class="card">
+      <h2 class="title script">Foto Bareng Abang </h2>
+      <div class="duo">
+        <!-- GANTI nama file di src="..." dengan foto kamu bareng Naura (taruh di folder yang sama, ideal rasio 9:16 / foto vertikal) -->
+        <div class="ph">🥰
+          <img src="nau&dil.jpeg" alt="Foto Naura bersama Abang" onerror="this.style.display='none'">
+        </div>
+        <div class="cap">Naura &amp; Bg Aidil</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOA ================= -->
+  <section class="rev">
+    <div class="card doa">
+      <h2 class="title script">Doa Untuk Naura 🤲</h2>
+      <ol>
+        <li>Semoga Allah SWT selalu melimpahkan kesehatan dan umur yang panjang serta penuh berkah untukmu.</li>
+        <li>Semoga kamu tumbuh menjadi pribadi yang cerdas, berakhlak mulia, dan rendah hati.</li>
+        <li>Semoga semua cita-cita dan impianmu dimudahkan dan dikabulkan satu per satu.</li>
+        <li>Semoga kamu selalu dilindungi dari hal-hal buruk dan dikelilingi sahabat yang baik.</li>
+        <li>Semoga kamu menjadi anak yang membanggakan ayah, ibu, dan seluruh keluarga.</li>
+        <li>Semoga kebahagiaan selalu menyertai setiap langkahmu, hari ini dan seterusnya. Aamiin 🤍</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= TIUP LILIN ================= -->
+  <section class="rev">
+    <div class="card cake-area">
+      <h2 class="title script">Tiup Lilinnya, Naura! 🎂</h2>
+      <div class="candles" id="candles"></div>
+      <div class="cake"><div class="layer top"></div><div class="layer bot"></div></div>
+      <div class="plate"></div>
+      <p class="cake-msg" id="cakeMsg">Buat permintaan dulu, lalu klik lilinnya satu per satu atau tiup lewat mikrofon 💭</p>
+      <div class="cake-actions">
+        <button class="btn small" id="micBtn">🎤 Tiup Pakai Mikrofon</button>
+        <button class="btn ghost small" id="relightBtn">🔥 Nyalakan Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEJUTAN RAHASIA (KADO + TANTANGAN) ================= -->
+  <section class="rev">
+    <div class="card gift-area">
+      <h2 class="title script">Kejutan Rahasia 🎁</h2>
+      <button class="giftbox" id="giftBox" aria-label="Buka kado">
+        <span class="gb-body"></span>
+        <span class="gb-top"><span class="gb-lid"></span><span class="gb-bow">🎀</span></span>
+      </button>
+      <p class="gift-hint" id="giftHint">Ada kado spesial dari Abang untukmu 🎁<br>Tapi ada syaratnya: kamu harus lolos tantangan dulu!<br>Ketuk kadonya untuk mulai 💪</p>
+
+      <!-- Tantangan -->
+      <div class="challenge" id="challenge" hidden>
+        <p class="ch-rules"><b>Tantangan dari Abang:</b> kumpulkan minimal <b class="ch-target">100</b> poin dalam <b class="ch-sec">30</b> detik untuk memenangkan hadiah. Kalau gagal, hadiahnya gugur!</p>
+        <div class="game-wrap">
+          <div class="hud"><span>Skor: <b id="gScore">0</b> / <b class="ch-target">100</b></span><span>Waktu: <b id="gTime">30</b>s</span></div>
+          <canvas id="gameCv" width="360" height="480"></canvas>
+          <button class="btn" id="gStart">Mulai Tantangan 🎮</button>
+          <p class="game-hint">Geser keranjang dengan jari atau mouse (atau tombol panah).<br>Tangkap 🎁 +10, 💖 +5, 🍰 +15 dan hindari 🌵 -10.</p>
+        </div>
+      </div>
+
+      <!-- Kalah -->
+      <div class="result lose" id="loseBox" hidden>
+        <div class="big">😢</div>
+        <h3 class="script">Yah, belum berhasil...</h3>
+        <p id="loseText"></p>
+      </div>
+
+      <!-- Menang -->
+      <div class="result win" id="winBox" hidden>
+        <div class="big">🏆</div>
+        <h3 class="script">Kamu Menang, Naura!</h3>
+        <p>Selamat, kamu lolos tantangan dari Abang! 🎉<br><b>Hadiahnya menyusul ya!</b> 🎁</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LAGU ================= -->
+  <section class="rev">
+    <div class="card">
+      <h2 class="title script">Lagu Untukmu 🎵</h2>
+      <div class="music">
+        <div class="disc" id="disc">🎶</div>
+        <button class="btn" id="playBtn">▶ Putar Lagu</button>
+        <div class="now" id="now"></div>
+      </div>
+      <!-- GANTI nama file di src="..." dengan lagu kamu (taruh file mp3 di folder yang sama) -->
+      <!-- data-title = judul yang tampil di kartu -->
+      <audio id="audio" src="hbdnau.mpeg" data-title="Happy Birthday Song - Piano" loop preload="auto"></audio>
+    </div>
+  </section>
+
+  <footer>
+    <p class="script" style="font-size:1.6rem">Happy 14th Birthday, Naura Syakira! 🎀</p>
+    <p style="font-size:.85rem;margin-top:6px">31 Januari 2013 – 31 Januari 2027</p>
+    <div class="author">
+      <span>✍️ Pembuat</span>
+      <b class="script">Bg Aidil Nasilla</b>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* =====================================================
+   PENGATURAN: ubah isi di sini sesuai keinginanmu
+   ===================================================== */
+const CONFIG = {
+  birthday: "2027-01-31T00:00:00+07:00",   // kartu terbuka pada waktu ini (WIB)
+  birthYear: 2013,
+
+  // Foto 3 bingkai: ganti src="foto1.jpg", src="foto2.jpg", src="foto3.jpg" di bagian HTML (bukan di sini).
+
+  // Lagu: ganti src="lagu.mp3" dan data-title="..." di tag <audio> pada bagian HTML (bukan di sini).
+
+  // Video ucapan (opsional, tampil di bawah pesan Abang), contoh "video-ucapan.mp4"
+  surpriseVideo: "",
+
+  // Tantangan di dalam kado: menang jika poin >= target sebelum waktu habis
+  challenge: { target: 100, seconds: 30 },
+
+  // Pesan dari Bg Aidil (tiap baris = satu paragraf, boleh diubah)
+  letter: [
+    "Selamat ulang tahun yah dek Naura! Semoga panjang umur dan sehat selalu. 🎉",
+    "Untuk ini abang cuma mau minta maaf ya dek dengan kelakuan abang selama ini terlalu berlebihan ke adek, plis yah dek, maafin abang yahh 🙏.",
+    "Dengan bertambahnya usia ini, Abang Harap adek tetap jadi anak yang selalu happy, penuh semangat, rajin belajar, dan menjadi contoh untuk dek syita sama dek nopal. Di titik ini, abang bangga melihat perkembangan adek, dari belajar, kegiatan Pramuka, hafalan Al-Quran, dan Ngaji. Kalau adek ada apa-apa, atau ada yang pengen di ceritain, obrolin aja ke Abang Gapapa. Apa pun yang terjadi sama adek, Abang selalu ada di belakang adek, dan Abang juga ngga mau adek kenapa napa.",
+    "Ya segitu aja pesan dari Abang, mudah mudahan adek bisa ngerti apa yang abang sampaikan, sekali lagi abng minta maaf yah dek, Plisss🙏.",
+    "<b>Abangmu, Bg Aidil Nasilla</b>"
+  ]
+};
+
+/* =====================================================
+   UTIL
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const targetDate = new Date(CONFIG.birthday);
+const target = targetDate.getTime();
+const age = targetDate.getFullYear() - CONFIG.birthYear;
+const preview = /[?&](preview|buka)=1/.test(location.search); // tambahkan ?preview=1 di alamat file untuk mengintip kartu sebelum waktunya (jangan dikirim ke Naura)
+
+$("ageBadge").textContent = "Menuju usia ke-" + age + " • 31 Januari 2027";
+
+/* =====================================================
+   HITUNG MUNDUR + KUNCI KARTU (di halaman Buka Kartu)
+   ===================================================== */
+const openBtn = $("openBtn");
+let prevLocked = null;
+function tick(){
+  const diff = target - Date.now();
+  const locked = diff > 0 && !preview;              // kartu terkunci sampai 31 Januari 2027 00.00 WIB
+  if (locked !== prevLocked){
+    openBtn.disabled = locked;
+    openBtn.textContent = locked ? "🔒 Terkunci" : "Buka Kartu ✨";
+    $("lockNote").hidden = !locked;
+    if (prevLocked === true && !locked) burst();    // terbuka saat halaman sedang dilihat
+    prevLocked = locked;
+  }
+  if (diff <= 0){
+    ["d","h","m","s"].forEach(k => $("cd-"+k).textContent = "0");
+    $("cd-note").textContent = "🎉 Hari ini hari ulang tahunmu, Naura! Selamat ulang tahun ke-" + age + "! 🎂";
+    $("ageBadge").textContent = "Selamat Ulang Tahun ke-" + age + "! 🎉";
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  $("cd-d").textContent = Math.floor(s/86400);
+  $("cd-h").textContent = pad(Math.floor(s%86400/3600));
+  $("cd-m").textContent = pad(Math.floor(s%3600/60));
+  $("cd-s").textContent = pad(s%60);
+  $("cd-note").textContent = "Tinggal sedikit lagi menuju Minggu, 31 Januari 2027 (usia ke-" + age + ") 💖" + (preview ? " • mode pratinjau" : "");
+}
+tick(); setInterval(tick, 1000);
+
+/* isi surat & video kejutan */
+$("letterBody").innerHTML = CONFIG.letter.map(p => "<p>" + p + "</p>").join("");
+if (CONFIG.surpriseVideo){ $("surpriseVideo").src = CONFIG.surpriseVideo; $("surpriseVideo").hidden = false; }
+
+/* =====================================================
+   3 TEMPLATE FOTO
+   ===================================================== */
+/* Foto 3 bingkai kini diisi langsung lewat <img src="..."> di bagian HTML (cari "foto1.jpg") */
+
+/* =====================================================
+   KADO + TANTANGAN (game tangkap hadiah)
+   ===================================================== */
+(function(){
+  const box = $("giftBox"), hint = $("giftHint"), ch = $("challenge");
+  const cvs = $("gameCv"), g = cvs.getContext("2d"), W = cvs.width, H = cvs.height;
+  const scoreEl = $("gScore"), timeEl = $("gTime"), startBtn = $("gStart");
+  const loseBox = $("loseBox"), winBox = $("winBox");
+  const cfg = CONFIG.challenge;
+  const TYPES = [{e:"🎁",p:10,w:4},{e:"💖",p:5,w:5},{e:"🍰",p:15,w:2},{e:"🌵",p:-10,w:2}];
+  let running = false, score = 0, left = 0, items = [], bx = W/2, last = 0, spawnT = 0, total = 30;
+
+  document.querySelectorAll(".ch-target").forEach(e => e.textContent = cfg.target);
+  document.querySelectorAll(".ch-sec").forEach(e => e.textContent = cfg.seconds);
+  timeEl.textContent = cfg.seconds;
+
+  const pick = () => { const t = TYPES.reduce((a,x)=>a+x.w,0); let r = Math.random()*t; for (const x of TYPES){ if ((r -= x.w) < 0) return x; } return TYPES[0]; };
+  const clampX = x => Math.max(28, Math.min(W-28, x));
+  function setX(cx){ const r = cvs.getBoundingClientRect(); bx = clampX((cx - r.left - cvs.clientLeft) / cvs.clientWidth * W); }
+  cvs.addEventListener("pointermove", e => { if (running) setX(e.clientX); });
+  cvs.addEventListener("pointerdown", e => { if (running) setX(e.clientX); });
+  addEventListener("keydown", e => {
+    if (!running) return;
+    if (e.key === "ArrowLeft"){ bx = clampX(bx - 30); e.preventDefault(); }
+    if (e.key === "ArrowRight"){ bx = clampX(bx + 30); e.preventDefault(); }
+  });
+
+  function draw(hintText){
+    const gr = g.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#fff0f6"); gr.addColorStop(1,"#ffc2d9");
+    g.fillStyle = gr; g.fillRect(0,0,W,H);
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "34px serif"; items.forEach(it => g.fillText(it.t.e, it.x, it.y));
+    g.font = "48px serif"; g.fillText("🧺", bx, H-40);
+    if (hintText){ g.font = "600 20px sans-serif"; g.fillStyle = "#b3205a"; g.fillText(hintText, W/2, H/2 - 20); }
+  }
+  function loop(ts){
+    if (!running) return;
+    const dt = Math.min((ts - last)/1000, .05); last = ts;
+    left -= dt; spawnT -= dt;
+    if (spawnT <= 0){
+      spawnT = .55 - Math.min(.25, (total-left)/total*.25);
+      items.push({ t:pick(), x:24 + Math.random()*(W-48), y:-20, v:120 + Math.random()*80 + (total-left)/total*90 });
     }
-
-    function spawnBurst(x, y) {
-      const emojis = ['🎉', '💖', '🎀', '✨', '🌸', '🍬'];
-      for (let i = 0; i < 14; i++) {
-        const el = document.createElement('div');
-        el.classList.add('burst-item');
-        el.textContent = emojis[i % emojis.length];
-        const angle = (Math.PI * 2 * i) / 14;
-        const distance = 65 + Math.random() * 50;
-        el.style.left = x + 'px';
-        el.style.top = y + 'px';
-        el.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
-        el.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
-        document.body.appendChild(el);
-
-        setTimeout(() => {
-          el.remove();
-        }, 900);
+    items.forEach(it => it.y += it.v*dt);
+    items = items.filter(it => {
+      if (it.y > H-62 && it.y < H-18 && Math.abs(it.x - bx) < 40){
+        score = Math.max(0, score + it.t.p); scoreEl.textContent = score; return false;
       }
+      return it.y < H+30;
+    });
+    timeEl.textContent = Math.max(0, Math.ceil(left));
+    draw();
+    if (score >= cfg.target){ finish(true); return; }     // menang begitu target tercapai
+    if (left <= 0){ finish(false); return; }               // waktu habis = kalah
+    requestAnimationFrame(loop);
+  }
+  function start(){
+    total = cfg.seconds; left = total; score = 0; items = []; spawnT = 0; bx = W/2;
+    scoreEl.textContent = 0; timeEl.textContent = total;
+    loseBox.hidden = true; winBox.hidden = true;
+    running = true; cvs.style.touchAction = "none"; startBtn.disabled = true; startBtn.textContent = "Sedang Main...";
+    last = performance.now(); requestAnimationFrame(loop);
+  }
+  function finish(win){
+    running = false; cvs.style.touchAction = "auto"; startBtn.disabled = false; timeEl.textContent = Math.max(0, Math.ceil(left));
+    draw(win ? "Menang! 🏆" : "Waktu habis ⏰");
+    if (win){
+      ch.hidden = true; winBox.hidden = false;
+      burst(); setTimeout(burst, 600);
+      setTimeout(()=> winBox.scrollIntoView({ behavior:"smooth", block:"center" }), 300);
+    } else {
+      $("loseText").innerHTML = "Skor kamu " + score + " dari target " + cfg.target + ".<br><b>Hadiahnya gugur 😢</b><br>Tapi tenang, kamu boleh mengulang tantangannya!";
+      loseBox.hidden = false; startBtn.textContent = "Ulangi Tantangan 🔄";
+      setTimeout(()=> loseBox.scrollIntoView({ behavior:"smooth", block:"center" }), 300);
     }
+  }
+  startBtn.addEventListener("click", start);
 
-    function blowCandle(event) {
-      candleBlown = !candleBlown;
-      const rect = cakeBtn.getBoundingClientRect();
-      const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
-      const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+  let opened = false;
+  box.addEventListener("click", ()=>{
+    if (opened) return; opened = true;
+    box.classList.add("shake");
+    setTimeout(()=>{
+      box.classList.remove("shake"); box.classList.add("open");
+      hint.hidden = true; ch.hidden = false; draw("Tekan “Mulai Tantangan”");
+      burst();
+      setTimeout(()=> ch.scrollIntoView({ behavior:"smooth", block:"center" }), 350);
+    }, 600);
+  });
+})();
 
-      if (candleBlown) {
-        cakeBtn.textContent = '🎂💨';
-        cakeStatus.textContent = '🎉 Lilin ditiup! Semoga semua doa & harapan adik di usia 14 terwujud!';
-        spawnBurst(x, y);
-      } else {
-        cakeBtn.textContent = '🎂🕯️';
-        cakeStatus.textContent = 'Klik kue di atas untuk meniup lilin ulang tahun ke-14!';
-      }
-    }
+/* =====================================================
+   TIUP LILIN (klik atau mikrofon)
+   ===================================================== */
+const candlesEl = $("candles");
+for (let i = 0; i < age; i++){
+  const c = document.createElement("div");
+  c.className = "candle";
+  c.innerHTML = '<div class="flame"></div>';
+  c.addEventListener("click", () => { if (!c.classList.contains("off")){ c.classList.add("off"); checkCandles(); } });
+  candlesEl.appendChild(c);
+}
+function checkCandles(){
+  const left = candlesEl.querySelectorAll(".candle:not(.off)").length;
+  if (left === 0){
+    $("cakeMsg").innerHTML = "🎉 Semua lilin padam! Semoga permintaanmu terkabul, Naura! 💖";
+    burst();
+  } else {
+    $("cakeMsg").textContent = "Tinggal " + left + " lilin lagi... ayo tiup! 💨";
+  }
+}
+function blowOutAll(){
+  candlesEl.querySelectorAll(".candle").forEach((c,i)=> setTimeout(()=>c.classList.add("off"), i*70));
+  setTimeout(checkCandles, age*70 + 100);
+}
+$("relightBtn").onclick = () => {
+  candlesEl.querySelectorAll(".candle").forEach(c => c.classList.remove("off"));
+  $("cakeMsg").textContent = "Lilin menyala lagi. Buat permintaan baru! ✨";
+};
+let micStream = null, micCtx = null;
+function stopMic(){
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  if (micCtx) micCtx.close();
+  micStream = micCtx = null; $("micBtn").textContent = "🎤 Tiup Pakai Mikrofon";
+}
+$("micBtn").onclick = async () => {
+  if (micStream){ stopMic(); return; }
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    micCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = micCtx.createAnalyser(); an.fftSize = 512;
+    micCtx.createMediaStreamSource(micStream).connect(an);
+    const data = new Uint8Array(an.fftSize); let loud = 0;
+    $("micBtn").textContent = "🛑 Berhenti Mendengarkan";
+    $("cakeMsg").textContent = "Sekarang tiup ke arah mikrofon HP-mu! 😮‍💨";
+    const loop = () => {
+      if (!micStream) return;
+      an.getByteTimeDomainData(data);
+      let sum = 0; for (const v of data){ const x = (v-128)/128; sum += x*x; }
+      const rms = Math.sqrt(sum/data.length);
+      loud = rms > 0.22 ? loud + 1 : Math.max(0, loud - 1);
+      if (loud > 8){ stopMic(); blowOutAll(); return; }
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }catch(err){
+    $("cakeMsg").textContent = "Mikrofon tidak bisa dipakai, klik saja lilinnya satu per satu ya 😊";
+  }
+};
 
-    function openQuizOrSecret(event) {
-      const rect = surpriseBtn.getBoundingClientRect();
-      const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
-      const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+/* =====================================================
+   LAGU (favorit Naura / melodi bawaan)
+   ===================================================== */
+const audio = $("audio"), disc = $("disc"), playBtn = $("playBtn"), fab = $("fab");
+let melodyTimer = null, actx = null, playing = false;
+let usingFile = !!audio.getAttribute("src");     // lagu diambil dari <audio src="..."> di HTML
 
-      if (!isSecretUnlocked) {
-        quizPanel.classList.toggle('open');
-        return;
-      }
+function setNow(){
+  $("now").textContent = usingFile
+    ? "Memutar: " + (audio.dataset.title || audio.getAttribute("src"))
+    : 'Lagu bawaan: melodi "Selamat Ulang Tahun"';
+}
+setNow();
 
-      isSecretVisible = !isSecretVisible;
-      if (isSecretVisible) {
-        secretBox.classList.add('open');
-        surpriseBtn.innerHTML = '🙈 Sembunyikan Pesan Rahasia';
-        spawnBurst(x, y);
-      } else {
-        secretBox.classList.remove('open');
-        surpriseBtn.innerHTML = '🎁 Buka Pesan Rahasia';
-      }
-    }
+/* Kalau file lagu tidak ditemukan, otomatis pakai melodi bawaan */
+audio.addEventListener("error", ()=>{
+  usingFile = false; setNow();
+  if (playing) playMelody();
+});
 
-    function checkQuizAnswer(event) {
-      const rawAnswer = document.getElementById('quizAnswerInput').value.trim().toLowerCase();
-      const feedback = document.getElementById('quizFeedback');
+const NOTES = [
+  [392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],
+  [392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2],
+  [392,.75],[392,.25],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,2],
+  [698.46,.75],[698.46,.25],[659.25,1],[523.25,1],[587.33,1],[523.25,2]
+];
+function playMelody(){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") actx.resume();
+  const beat = 0.5; let t = actx.currentTime + .1;
+  NOTES.forEach(([f,d])=>{
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(.25, t + .03);
+    g.gain.exponentialRampToValueAtTime(.001, t + d*beat*.95);
+    o.connect(g).connect(actx.destination);
+    o.start(t); o.stop(t + d*beat);
+    t += d*beat;
+  });
+  const total = (t - actx.currentTime + 1.2) * 1000;
+  melodyTimer = setTimeout(()=>{ if (playing) playMelody(); }, total);
+}
+function startMusic(){
+  playing = true; disc.classList.add("spin"); fab.classList.add("spin"); playBtn.textContent = "⏸ Jeda Lagu";
+  // file lagu gagal dimuat (tidak ditemukan)? pakai melodi bawaan
+  if (usingFile && (audio.error || audio.networkState === 3)){ usingFile = false; setNow(); }
+  if (usingFile) audio.play().catch(()=>{ usingFile = false; setNow(); if (playing) playMelody(); }); else playMelody();
+}
+function stopAll(){
+  playing = false; disc.classList.remove("spin"); fab.classList.remove("spin"); playBtn.textContent = "▶ Putar Lagu";
+  audio.pause(); clearTimeout(melodyTimer);
+  if (actx){ actx.close(); actx = null; }
+}
+const toggleMusic = () => playing ? stopAll() : startMusic();
+playBtn.addEventListener("click", toggleMusic);
+fab.addEventListener("click", toggleMusic);
 
-      if (!rawAnswer) {
-        feedback.textContent = 'Isi dulu jawabannya ya, atau klik "Lewati Kuis".';
-        return;
-      }
+/* =====================================================
+   COVER, HATI MELAYANG, KONFETI
+   ===================================================== */
+$("openBtn").addEventListener("click", ()=>{ if (openBtn.disabled) return; $("cover").classList.add("hide"); startMusic(); burst(); });
 
-      const validKeywords = ['31 januari', '31 jan', '31/01', '31-01', '2013', '2027', '14'];
-      const isMatch = validKeywords.some((key) => rawAnswer.includes(key));
+const fx = $("fx");
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["💗","💖","🌸","🎀","💕","✨"][Math.floor(Math.random()*6)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (14 + Math.random()*22) + "px";
+  h.style.animationDuration = (6 + Math.random()*7) + "s";
+  fx.appendChild(h);
+  setTimeout(()=>h.remove(), 14000);
+}, 450);
 
-      if (isMatch) {
-        feedback.textContent = 'Benar! Pesan rahasia terbuka!';
-        unlockSecretDirectly(event);
-      } else {
-        feedback.textContent = 'Hampir tepat! Coba ketik "31 januari" atau klik "Lewati Kuis".';
-      }
-    }
+const cv = $("confetti"), cx = cv.getContext("2d");
+let parts = [], running = false;
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+function burst(){
+  const colors = ["#ff6fa5","#ffc2d9","#f0457f","#fff","#ffb3d1","#ffd6e8"];
+  for (let i = 0; i < 160; i++){
+    parts.push({
+      x: innerWidth/2, y: innerHeight/3,
+      vx: (Math.random()-.5)*14, vy: Math.random()*-12-2,
+      s: 5+Math.random()*7, c: colors[Math.floor(Math.random()*colors.length)],
+      r: Math.random()*6, vr: (Math.random()-.5)*.4, life: 160
+    });
+  }
+  if (!running){ running = true; loop(); }
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.x += p.vx; p.y += p.vy; p.vy += .28; p.vx *= .99; p.r += p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r);
+    cx.fillStyle = p.c; cx.globalAlpha = Math.max(p.life/160, 0);
+    cx.fillRect(-p.s/2, -p.s/2, p.s, p.s*.6); cx.restore();
+  });
+  parts = parts.filter(p => p.life > 0 && p.y < cv.height + 20);
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0,0,cv.width,cv.height); }
+}
+$("confettiBtn").addEventListener("click", burst);
 
-    function unlockSecretDirectly(event) {
-      isSecretUnlocked = true;
-      isSecretVisible = true;
-      quizPanel.classList.remove('open');
-      secretBox.classList.add('open');
-      surpriseBtn.innerHTML = '🙈 Sembunyikan Pesan Rahasia';
-
-      const rect = surpriseBtn.getBoundingClientRect();
-      const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
-      const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
-      spawnBurst(x, y);
-    }
-
-    function openPhotoModal(index) {
-      const item = photoStories[index];
-      if (!item) return;
-      document.getElementById('modalImg').src = item.src;
-      document.getElementById('modalCaption').textContent = item.caption;
-      document.getElementById('modalStory').textContent = item.story;
-      document.getElementById('photoModal').classList.add('open');
-    }
-
-    function closePhotoModal(event) {
-      if (!event || event.target.id === 'photoModal') {
-        document.getElementById('photoModal').classList.remove('open');
-      }
-    }
-
-    function copyReplyText() {
-      const text = document.getElementById('siblingReplyInput').value.trim();
-      const statusEl = document.getElementById('copyStatus');
-
-      if (!text) {
-        statusEl.textContent = 'Tulis dulu harapan atau balasan adik sebelum menyalin.';
-        return;
-      }
-
-      const formatted = `Balasan Ultah ke-14 (31 Januari 2027): ${text}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(formatted).then(() => {
-          statusEl.textContent = '✅ Tersalin! Tinggal tempel di chat kakak.';
-        }).catch(() => {
-          statusEl.textContent = 'Silakan blok teks di kotak lalu salin manual.';
-        });
-      } else {
-        statusEl.textContent = 'Silakan blok teks di kotak lalu salin manual.';
-      }
-    }
-
-    function calculateExactAge(birthDate, referenceDate) {
-      let years = referenceDate.getFullYear() - birthDate.getFullYear();
-      let months = referenceDate.getMonth() - birthDate.getMonth();
-      let days = referenceDate.getDate() - birthDate.getDate();
-
-      if (days < 0) {
-        const prevMonthLastDay = new Date(
-          referenceDate.getFullYear(),
-          referenceDate.getMonth(),
-          0
-        ).getDate();
-        days += prevMonthLastDay;
-        months -= 1;
-      }
-
-      if (months < 0) {
-        months += 12;
-        years -= 1;
-      }
-
-      return { years, months, days };
-    }
-
-    function updateAgeAndCountdown() {
-      const currentAgeEl = document.getElementById('currentAgeText');
-      const targetAgeEl = document.getElementById('targetAgeText');
-      const countdownEl = document.getElementById('countdownText');
-
-      const birthDate = new Date(2013, 0, 31); // 31 Januari 2013
-      const now = new Date();
-      const targetBirthday = new Date(2027, 0, 31, 0, 0, 0); // 31 Januari 2027
-
-      const ageNow = calculateExactAge(birthDate, now);
-      currentAgeEl.textContent = `${ageNow.years} thn, ${ageNow.months} bln, ${ageNow.days} hr`;
-
-      const ageOnTarget = calculateExactAge(birthDate, targetBirthday);
-      targetAgeEl.textContent = `${ageOnTarget.years} Tahun`;
-
-      const diffMs = targetBirthday - now;
-      if (diffMs > 0) {
-        const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
-        countdownEl.textContent = `⏳ Hitung mundur menuju 31 Januari 2027: ${totalDays} hari, ${hours} jam, ${minutes} menit lagi.`;
-      } else {
-        countdownEl.textContent = '🎉 Selamat ulang tahun ke-14! Tanggal 31 Januari 2027 sudah tiba!';
-      }
-    }
-
-    function spawnFloatingIcon() {
-      const item = document.createElement('div');
-      item.classList.add('floating-item');
-      const icons = ['💖', '🌸', '🎀', '✨', '🎂'];
-      item.textContent = icons[Math.floor(Math.random() * icons.length)];
-      item.style.left = Math.random() * 100 + 'vw';
-      item.style.animationDuration = (Math.random() * 3 + 4) + 's';
-      item.style.fontSize = (Math.random() * 14 + 16) + 'px';
-      document.body.appendChild(item);
-
-      setTimeout(() => {
-        item.remove();
-      }, 7000);
-    }
-
-    updateAgeAndCountdown();
-    setInterval(updateAgeAndCountdown, 60000);
-    setInterval(spawnFloatingIcon, 480);
-  </script>
-
+/* Muncul saat di-scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold:.12 });
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
